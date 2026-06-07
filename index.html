@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paytm InsureTech Admin Console for Vodafone Qatar — Internal control panel for products, insurers, users, and compliance.">
+  <title>Paytm InsureTech | VFQ Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">P</div>
+      <div class="brand-text">
+        <span class="brand-name">Paytm InsureTech</span>
+        <span class="brand-sub">VFQ Admin Console</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="nav-group-label">Operations</div>
+      <div class="nav-item active" data-screen="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item" data-screen="products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <span>Products &amp; Pricing</span>
+      </div>
+      <div class="nav-item" data-screen="insurers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        <span>Insurers Hub</span>
+      </div>
+
+      <div class="nav-group-label">Control Panel</div>
+      <div class="nav-item" data-screen="users">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Users &amp; Roles</span>
+      </div>
+      <div class="nav-item" data-screen="audit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Audit Trails</span>
+      </div>
+
+      <div class="nav-group-label">Finance &amp; Safety</div>
+      <div class="nav-item" data-screen="finance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        <span>Reconciliation</span>
+      </div>
+      <div class="nav-item" data-screen="fraud">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Fraud &amp; Risk Queue</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="collapse-btn" id="sidebar-toggle" title="Toggle Sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ APP SHELL ═══════════════ -->
+  <div class="app-shell" id="app-shell">
+
+    <!-- Top Bar -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <div class="breadcrumb">
+          <span class="bc-root">VFQ Portal</span>
+          <span class="bc-sep">/</span>
+          <h1 class="bc-current" id="page-title">Dashboard</h1>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Role Switcher -->
+        <div class="role-switcher" id="role-switcher">
+          <button class="role-btn" id="role-btn">
+            <span class="role-dot"></span>
+            <span id="role-label">Super Admin</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="role-dd" id="role-dd">
+            <div class="role-opt active" data-role="Super Admin">Super Admin <span class="role-tag">Full Access</span></div>
+            <div class="role-opt" data-role="Product Admin">Product Admin</div>
+            <div class="role-opt" data-role="Finance Admin">Finance Admin</div>
+            <div class="role-opt" data-role="Compliance Admin">Compliance Admin</div>
+            <div class="role-opt" data-role="Claims Admin">Claims Admin</div>
+            <div class="role-opt" data-role="Ops Agent">Ops Agent</div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="notif-wrap" id="notif-wrap">
+          <button class="notif-btn" id="notif-btn" title="System Alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="notif-badge" id="notif-badge">3</span>
+          </button>
+          <div class="notif-panel" id="notif-panel">
+            <div class="notif-hd">
+              <span>System Alerts</span>
+              <button id="clear-notif-btn">Clear All</button>
+            </div>
+            <div class="notif-list" id="notif-list"></div>
+          </div>
+        </div>
+
+        <!-- User -->
+        <div class="user-chip">
+          <div class="user-av" id="user-av">SA</div>
+          <div class="user-info">
+            <span class="user-nm" id="user-nm">Salem Al-Marri</span>
+            <span class="user-rl" id="user-rl">Super Admin</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Rendered Page Content -->
+    <div class="page-content" id="page-content">
+      <!-- JS injects screen HTML here -->
+    </div>
+
+  </div>
+
+  <!-- ═══════════════ RBAC BLOCK ═══════════════ -->
+  <div class="rbac-block" id="rbac-block" style="display:none;">
+    <div class="rbac-inner">
+      <div class="rbac-icon">🔒</div>
+      <h2>Access Restricted</h2>
+      <p id="rbac-msg">Your current role does not have permission to access this module.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════ PRODUCT DRAWER ═══════════════ -->
+  <div class="drawer-overlay" id="product-drawer-overlay">
+    <div class="drawer">
+      <div class="drawer-hd">
+        <h2 class="drawer-title" id="product-drawer-title">Configure Product</h2>
+        <button class="drawer-close" onclick="app.closeProductDrawer()">&#10005;</button>
+      </div>
+      <div class="drawer-bd">
+        <form id="product-form">
+          <input type="hidden" id="prod-id">
+          <div class="form-group">
+            <label>Product Name <span style="color:var(--danger)">*</span></label>
+            <input type="text" class="form-input" id="prod-name" placeholder="e.g. Motor Comprehensive Plus">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Min Age</label>
+              <input type="number" class="form-input" id="prod-min-age" value="18">
+            </div>
+            <div class="form-group">
+              <label>Max Age</label>
+              <input type="number" class="form-input" id="prod-max-age" value="65">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Pricing Model</label>
+            <select class="form-input" id="prod-pricing">
+              <option>Realtime API fetched</option>
+              <option>Dynamic Underwriting</option>
+              <option>Fixed Premium</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Assigned Insurers</label>
+            <div id="prod-insurers-list" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;"></div>
+          </div>
+          <div class="form-group">
+            <label>Exclusions</label>
+            <textarea class="form-input" id="prod-exclusions" rows="3" placeholder="e.g. Track racing, commercial passenger transport"></textarea>
+          </div>
+          <div class="form-group" style="display:flex;align-items:center;gap:12px;">
+            <label style="margin:0;">AI Underwriting</label>
+            <label class="toggle-sw"><input type="checkbox" id="prod-ai"><span class="toggle-tr"></span></label>
+          </div>
+          <div class="form-group">
+            <label>Add-on Riders</label>
+            <div id="prod-addons-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="app.addAddonRow()">&#43; Add Rider</button>
+          </div>
+        </form>
+      </div>
+      <div class="drawer-ft">
+        <button class="btn btn-ghost" onclick="app.closeProductDrawer()">Cancel</button>
+        <button class="btn btn-danger btn-sm" id="prod-delete-btn" onclick="app.archiveProduct()" style="display:none;">Archive</button>
+        <button class="btn btn-primary" id="prod-save-btn" onclick="app.saveProduct()">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ INSURER DRAWER ═══════════════ -->
+  <div class="drawer-overlay" id="insurer-drawer-overlay">
+    <div class="drawer">
+      <div class="drawer-hd">
+        <h2 class="drawer-title" id="insurer-drawer-title">Configure Insurer</h2>
+        <button class="drawer-close" onclick="app.closeInsurerDrawer()">&#10005;</button>
+      </div>
+      <div class="drawer-bd">
+        <div class="tab-bar">
+          <button class="tab-btn active" id="ins-tab-profile" onclick="app.switchInsTab('profile')">Profile</button>
+          <button class="tab-btn" id="ins-tab-api" onclick="app.switchInsTab('api')">API Config</button>
+          <button class="tab-btn" id="ins-tab-finance" onclick="app.switchInsTab('finance')">Finance</button>
+        </div>
+        <form id="insurer-form">
+          <input type="hidden" id="ins-id">
+          <div id="ins-sect-profile">
+            <div class="form-group"><label>Insurer Name</label><input type="text" class="form-input" id="ins-name"></div>
+            <div class="form-row">
+              <div class="form-group"><label>License No.</label><input type="text" class="form-input" id="ins-license"></div>
+              <div class="form-group"><label>Integration Type</label><select class="form-input" id="ins-type"><option>API</option><option>SFTP</option><option>Manual</option></select></div>
+            </div>
+            <div class="form-group"><label>Contact Email</label><input type="email" class="form-input" id="ins-contact"></div>
+          </div>
+          <div id="ins-sect-api" style="display:none;">
+            <div class="form-group"><label>Endpoint URL</label><input type="text" class="form-input" id="ins-url"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Auth Method</label><select class="form-input" id="ins-auth"><option>API Key</option><option>OAuth 2.0</option><option>Basic Auth</option></select></div>
+              <div class="form-group"><label>SLA (ms)</label><input type="number" class="form-input" id="ins-sla"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Timeout (ms)</label><input type="number" class="form-input" id="ins-timeout"></div>
+              <div class="form-group"><label>Retries</label><input type="number" class="form-input" id="ins-retries"></div>
+            </div>
+            <div class="form-group"><label>Fallback</label><select class="form-input" id="ins-fallback"><option>manual queue</option><option>skip</option><option>error</option></select></div>
+            <div class="form-group">
+              <label>Gateway Test Console</label>
+              <div class="console-box" id="gateway-console">Ready. Click "Test Connection" to verify endpoint.</div>
+              <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="app.testGateway()">&#9654; Test Connection</button>
+            </div>
+          </div>
+          <div id="ins-sect-finance" style="display:none;">
+            <div class="form-row">
+              <div class="form-group"><label>Commission (%)</label><input type="number" step="0.1" class="form-input" id="ins-commission"></div>
+              <div class="form-group"><label>Settlement Freq.</label><select class="form-input" id="ins-freq"><option>Daily</option><option>Weekly</option><option>Monthly</option></select></div>
+            </div>
+            <div class="form-group" id="ins-iban-grp"><label>Bank IBAN</label><input type="text" class="form-input" id="ins-iban" placeholder="QA00BANK000000000000000"></div>
+            <div class="alert-info" id="ins-iban-masked" style="display:none;">&#128274; IBAN details are only visible to Finance Admin and Super Admin roles.</div>
+          </div>
+        </form>
+      </div>
+      <div class="drawer-ft">
+        <button class="btn btn-ghost" onclick="app.closeInsurerDrawer()">Cancel</button>
+        <button class="btn btn-danger btn-sm" id="ins-suspend-btn" onclick="app.promptSuspension()">Suspend</button>
+        <button class="btn btn-primary" id="ins-save-btn" onclick="app.saveInsurer()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ USER MODAL ═══════════════ -->
+  <div class="modal-overlay" id="user-modal-overlay">
+    <div class="modal">
+      <div class="modal-hd">
+        <h2 class="modal-title" id="user-modal-title">Create Operator</h2>
+        <button class="modal-close" onclick="app.closeUserModal()">&#10005;</button>
+      </div>
+      <div class="modal-bd">
+        <form id="user-form">
+          <input type="hidden" id="user-id">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name <span style="color:var(--danger)">*</span></label><input type="text" class="form-input" id="u-name"></div>
+            <div class="form-group"><label>Email <span style="color:var(--danger)">*</span></label><input type="email" class="form-input" id="u-email"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Role</label><select class="form-input" id="u-role"><option>Super Admin</option><option>Product Admin</option><option>Finance Admin</option><option>Compliance Admin</option><option>Claims Admin</option><option>Ops Agent</option></select></div>
+            <div class="form-group"><label>Department</label><input type="text" class="form-input" id="u-dept"></div>
+          </div>
+          <div class="form-group"><label>MFA Policy</label><select class="form-input" id="u-mfa"><option value="enforce">Enforce MFA</option><option value="optional">Optional</option></select></div>
+        </form>
+      </div>
+      <div class="modal-ft">
+        <button class="btn btn-ghost" onclick="app.closeUserModal()">Cancel</button>
+        <button class="btn btn-primary" id="user-save-btn" onclick="app.saveUser()">Save Operator</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SUSPEND INSURER MODAL ═══════════════ -->
+  <div class="modal-overlay" id="suspend-modal-overlay">
+    <div class="modal">
+      <div class="modal-hd">
+        <h2 class="modal-title" style="color:var(--danger);">Suspend Insurer Integration</h2>
+        <button class="modal-close" onclick="app.closeSuspendModal()">&#10005;</button>
+      </div>
+      <div class="modal-bd">
+        <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">This will immediately block all quote routing and policy issuance for this insurer.</p>
+        <div class="form-group"><label>Reason for Suspension <span style="color:var(--danger)">*</span></label><textarea class="form-input" id="suspend-reason" rows="3" placeholder="e.g. Regulatory audit, SLA violations..."></textarea></div>
+      </div>
+      <div class="modal-ft">
+        <button class="btn btn-ghost" onclick="app.closeSuspendModal()">Cancel</button>
+        <button class="btn btn-danger" id="confirm-suspend-btn" onclick="app.confirmSuspension()">Confirm Suspension</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FRAUD CASE MODAL ═══════════════ -->
+  <div class="modal-overlay" id="fraud-modal-overlay">
+    <div class="modal" style="max-width:580px;">
+      <div class="modal-hd">
+        <h2 class="modal-title">Fraud Case Review</h2>
+        <button class="modal-close" onclick="app.closeFraudModal()">&#10005;</button>
+      </div>
+      <div class="modal-bd">
+        <div class="fraud-grid">
+          <div class="info-block"><span class="info-lbl">Case ID</span><span class="info-val font-mono" id="fm-cid">—</span></div>
+          <div class="info-block"><span class="info-lbl">Risk Score</span><span class="info-val" id="fm-score" style="font-size:20px;font-weight:800;">—</span></div>
+          <div class="info-block"><span class="info-lbl">Customer</span><span class="info-val" id="fm-name">—</span></div>
+          <div class="info-block"><span class="info-lbl">QID</span><span class="info-val font-mono" id="fm-qid">—</span></div>
+          <div class="info-block"><span class="info-lbl">Insurer</span><span class="info-val" id="fm-insurer">—</span></div>
+          <div class="info-block"><span class="info-lbl">Premium (QAR)</span><span class="info-val" id="fm-premium">—</span></div>
+        </div>
+        <div class="form-group" style="margin-top:18px;">
+          <label>Triggered Rules</label>
+          <ul id="fm-triggers" style="font-size:13px;color:var(--danger);padding-left:18px;margin-top:4px;line-height:1.7;"></ul>
+        </div>
+        <div class="form-group">
+          <label>Resolution Note</label>
+          <textarea class="form-input" id="fraud-comment" rows="2" placeholder="Enter review note..."></textarea>
+        </div>
+      </div>
+      <div class="modal-ft">
+        <button class="btn btn-ghost" onclick="app.closeFraudModal()">Close</button>
+        <button class="btn btn-primary" id="fraud-clear-btn" onclick="app.resolveFraud('Cleared')">&#10003; Mark Cleared</button>
+        <button class="btn btn-danger" id="fraud-block-btn" onclick="app.resolveFraud('Block Customer')">&#128683; Block Customer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
